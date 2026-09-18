@@ -8,6 +8,7 @@ the repo itself is the authoritative reference; this is the front door.
 
 - **New to Qu?** → [Coming from MATLAB](Coming-from-MATLAB) or read the
   [README](../blob/main/README.md) for a 30-second feel of the language.
+- **Not sure whether to `run`, `repl`, or `diary`?** → [Running Qu](Running-Qu)
 - **Building from source?** → [Building from Source](Building-from-Source)
 - **Wondering where the project is headed?** → [Roadmap](Roadmap)
 - **Something not working as expected?** → [FAQ](FAQ), then
