@@ -15,10 +15,23 @@ the repo itself is the authoritative reference; this is the front door.
 
 ## What Qu actually is
 
-A small interpreted language, MATLAB-shaped syntax, built for the
-specific loop of measurement science: acquire or simulate a signal,
-process it, and put a publication-quality figure in front of a claim —
-without a hand-transcription step between the number and the manuscript.
+A small interpreted language for the specific loop of measurement
+science: acquire or simulate a signal, process it, and put a
+publication-quality figure in front of a claim — without a
+hand-transcription step between the number and the manuscript.
+
+Not a MATLAB clone, and not trying to be exactly-compatible with one
+(a stated non-goal from day one) — the matrix-first computation,
+plotting conventions and DSP vocabulary land somewhere between MATLAB
+and Octave, while control flow and readability draw from four
+languages at once (Visual Basic, FORTRAN, MATLAB, Python), each for a
+specific thing: BASIC's plain-English blocks, FORTRAN's array
+semantics, MATLAB's matrix literals and broadcasting, Python's
+readability. Individual features have their own, more specific
+lineage — `+=`/`++` and `do...until` are Octave's; `arrayfun`,
+`nargin`/`varargin` and anonymous `@`-functions are MATLAB's. See the
+[language spec](../blob/main/docs/qu-language-spec.built.md)'s own
+design-influences section for the full breakdown.
 
 The [book](../tree/main/book/src/SUMMARY.md) is the guided tour. The
 [normative spec](../blob/main/docs/qu-language-spec.built.md) is built

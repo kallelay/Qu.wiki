@@ -1,8 +1,11 @@
 # Coming from MATLAB
 
-Qu's syntax is deliberately close to MATLAB's for the operations that
-are the same idea in both languages — the differences below are the
-ones that actually bite, not an exhaustive diff.
+Qu isn't a MATLAB clone or aiming for compatibility with one (a stated
+non-goal since version 0.1) — its matrix-first computation, plotting
+conventions and DSP vocabulary sit somewhere between MATLAB and
+Octave, which is close enough that most of what you already know
+carries over directly. The differences below are the ones that
+actually bite, not an exhaustive diff.
 
 | | MATLAB | Qu |
 |---|---|---|
