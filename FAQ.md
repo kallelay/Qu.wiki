@@ -47,22 +47,22 @@ unread keyword argument, all of these are meant to error loudly rather
 than guess. If the error message itself is unclear or wrong, *that's*
 worth a bug report.
 
-**Known issue: `resample_to` aliases when downsampling (as of v0.3.0)**
+**Fixed: `resample_to` used to alias when downsampling (v0.3.0 and
+earlier)**
 
-`resample_to(signal, new_fs)` is currently pure linear interpolation
-between the old and new time grids — it does not apply an anti-aliasing
-filter first. Downsampling to a rate below twice your signal's highest
-frequency component will silently fold that energy back into the
-passband (real aliasing, not just numerical noise), rather than
-erroring or warning. Upsampling is unaffected. A fix (a lowpass filter
-ahead of decimation, at the correct new-Nyquist cutoff) is planned
-alongside the upcoming native multirate builtins
-(`upsample`/`downsample`/`decimate`); it will change `resample_to`'s
-output for downsampling calls and add group delay it doesn't currently
-have — a deliberate correctness fix, not a bug in the fix itself. Until
-then, if you're downsampling, apply your own lowpass filter (`butter`
-+ `filtfilt`, cutoff at the new sample rate's Nyquist) before calling
-`resample_to`.
+Through v0.3.0, `resample_to(signal, new_fs)` was pure linear
+interpolation between the old and new time grids, with no
+anti-aliasing filter first — downsampling to a rate below twice your
+signal's highest frequency component would silently fold that energy
+back into the passband. This is fixed on `main`: `resample_to` now
+applies a lowpass filter at the new Nyquist cutoff before decimating
+when lowering the rate (upsampling was never affected). This changes
+`resample_to`'s numeric output for downsampling calls and adds group
+delay it didn't have before — a deliberate correctness fix. Native
+multirate builtins also shipped alongside it:
+`upsample`/`downsample`/`resample_int`, for when you want direct
+control over the anti-alias filter order or a single-pass rational
+rate change instead of `resample_to`'s convenience wrapper.
 
 **How do I report a real bug?**
 
