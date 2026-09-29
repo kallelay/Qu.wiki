@@ -19,7 +19,7 @@ actually bite, not an exhaustive diff.
 | Broadcasting | `sin(x)` over an array | Same — elemental math throughout |
 | Pipe/chaining | not native | `\|>` |
 | Signal with sample-rate metadata | not a distinct type | `Signal` is a real, distinct value type — not a plain vector with the sample rate tracked separately in a variable you have to remember to pass around |
-| REPL | `>>` | `qu repl` |
+| REPL | `>>` | `qu repl`; `qu repl script.qu` runs the script first and keeps its variables, like running a script in MATLAB and then typing at the command window |
 | Reproducible RNG | `rng(seed)` | `seed(n)`, splitmix64 stream |
 
 ## The two things worth actually reading about before porting real code

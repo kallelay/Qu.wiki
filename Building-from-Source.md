@@ -1,10 +1,11 @@
 # Building from Source
 
-Released binaries (Windows/Linux/macOS, x86_64/arm64) are the easy path
-once they exist for a given tag — check the
-[Releases page](../releases) first. Until then, or for a platform not
-covered, building from source is straightforward: it's a Rust workspace
-with no exotic system dependencies beyond what's noted below.
+Released binaries are the easy path: check the
+[Releases page](../releases) first (Windows x86_64/arm64, Linux
+x86_64/arm64 plus a static build, macOS arm64). For a platform not
+covered, or to build a checkout, building from source is straightforward:
+it's a Rust workspace with no exotic system dependencies beyond what's
+noted below.
 
 ## Requirements
 
@@ -32,7 +33,21 @@ cargo build --release --locked --manifest-path engine/Cargo.toml
 ```sh
 engine/target/release/qu run catalog/demo_hello.qu
 engine/target/release/qu repl
+engine/target/release/qu repl catalog/demo_hello.qu   # run the file, then keep its variables at the prompt
 ```
+
+See [Running Qu](Running-Qu) for what each of these does.
+
+## Optional external tools
+
+The default build needs none of these; a feature that wants one says so
+in its error message rather than failing silently.
+
+- **LibreOffice** (`soffice`): `docx.to_pdf`, `pptx.to_pdf` and
+  `xlsx.to_pdf` hand page layout to it. It is found on `PATH`, in its
+  standard install location, or via the `QU_SOFFICE` variable.
+- **PDFium**: `pdf.render` loads it at run time (no native build step).
+  Point `QU_PDFIUM` at the library, or put it beside the `qu` executable.
 
 ## Build Qu Studio (the desktop IDE)
 
@@ -57,4 +72,7 @@ cargo test --release --manifest-path engine/Cargo.toml -p qu-core --lib
 ```
 
 This is what `.github/workflows/ci.yml` runs on every push — if it's
-green there, it should be green locally under the same toolchain.
+green there, it should be green locally under the same toolchain. To run
+every crate's tests (a few thousand cases), use
+`cargo test --release --workspace --no-fail-fast --manifest-path engine/Cargo.toml`;
+`--no-fail-fast` keeps one failing test binary from hiding the rest.

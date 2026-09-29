@@ -9,6 +9,7 @@ the repo itself is the authoritative reference; this is the front door.
 - **New to Qu?** → [Coming from MATLAB](Coming-from-MATLAB) or read the
   [README](../blob/main/README.md) for a 30-second feel of the language.
 - **Not sure whether to `run`, `repl`, or `diary`?** → [Running Qu](Running-Qu)
+  (including `qu repl script.qu`: run a file, then keep its variables at the prompt)
 - **Building from source?** → [Building from Source](Building-from-Source)
 - **Wondering where the project is headed?** → [Roadmap](Roadmap)
 - **Something not working as expected?** → [FAQ](FAQ), then
@@ -42,7 +43,9 @@ doesn't exist.
 ## Contributing
 
 Issues and pull requests are welcome — see the templates that show up
-automatically when you open one. `CONTRIBUTING.md` doesn't exist yet as
-a separate doc; for now, the [PR checklist](../blob/main/.github/PULL_REQUEST_TEMPLATE.md)
-covers what a change needs before it's mergeable (tests passing, new
-behaviour actually tested, not just manually checked).
+automatically when you open one. Start with
+[`CONTRIBUTING.md`](../blob/main/CONTRIBUTING.md); the
+[PR checklist](../blob/main/.github/PULL_REQUEST_TEMPLATE.md) covers what
+a change needs before it's mergeable (tests passing, new behaviour
+actually tested, not just manually checked). Security reports go through
+[`SECURITY.md`](../blob/main/SECURITY.md).

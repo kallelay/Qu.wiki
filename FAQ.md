@@ -3,8 +3,8 @@
 **Is Qu ready to replace my MATLAB/Python workflow today?**
 
 Depends what for. The numerical core is checked against reference
-implementations (NumPy/SciPy/MATLAB) and the test suite runs to roughly
-2,200 cases, so the answer for "does `fft`/`svd`/`butter` give the
+implementations (NumPy/SciPy/MATLAB) and the test suite runs to more
+than 3,000 cases, so the answer for "does `fft`/`svd`/`butter` give the
 right number" is a solid yes. The honest caveat is 0.x maturity: one
 implementation, a small number of users so far, and a specification
 that's occasionally ahead of what's built. It's being used for real
@@ -21,14 +21,23 @@ halves.
 
 **Does Qu run on \[my platform\]?**
 
-Windows, Linux, and macOS, x86_64 and arm64, via the release binaries
-(see [Building from Source](Building-from-Source) until those are
-published). iOS and Android aren't covered, and the reasoning is
+Windows (x86_64, arm64), Linux (x86_64, arm64, plus a static musl build)
+and macOS (arm64 only; there is no Intel Mac build), via the binaries on
+the [Releases page](../releases). Anything else, build from source: see
+[Building from Source](Building-from-Source). iOS and Android aren't covered, and the reasoning is
 written directly into
 [`.github/workflows/release.yml`](../blob/main/.github/workflows/release.yml) —
 iOS has no way to ship an interpreter as a normal app; Android's
 realistic route is a WASM build, tracked but not solved (`qu-wasm`
 today wraps only the numeric core).
+
+**Can I run a script and then poke at its variables?**
+
+Yes: `qu repl script.qu` runs the file, then leaves you at a prompt with
+its variables and functions still defined (like `python -i`). If the
+script errors, it prints the error and exits with status 1 instead of
+giving you a prompt. Details and the REPL commands are on
+[Running Qu](Running-Qu).
 
 **Is there a package manager / can I install libraries?**
 
@@ -54,7 +63,7 @@ Through v0.3.0, `resample_to(signal, new_fs)` was pure linear
 interpolation between the old and new time grids, with no
 anti-aliasing filter first — downsampling to a rate below twice your
 signal's highest frequency component would silently fold that energy
-back into the passband. This is fixed on `main`: `resample_to` now
+back into the passband. This is fixed as of v0.4.0: `resample_to` now
 applies a lowpass filter at the new Nyquist cutoff before decimating
 when lowering the rate (upsampling was never affected). This changes
 `resample_to`'s numeric output for downsampling calls and adds group
